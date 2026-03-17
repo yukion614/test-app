@@ -5,9 +5,7 @@ RUN npm install
 COPY . .
 RUN npm run build
 
-# 安裝一個輕量的靜態檔案伺服器
-RUN npm install -g serve
-
-# 讓 serve 運行 build 出來的資料夾，監聽 3000 埠
+# Next.js 預設跑在 3000
 EXPOSE 3000
-CMD ["serve", "-s", "dist", "-l", "3000"]
+# 使用 next start 啟動伺服器
+CMD ["npm", "run", "start"]
